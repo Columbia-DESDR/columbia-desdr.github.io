@@ -1,4 +1,3 @@
-export { default as Reptile } from './Reptile'
-export { default as Sliders } from './Sliders'
-export { default as SurveyYourWay } from './SurveyYourWay'
 export { default as Home } from './Home'
+export { default as Showcase } from './Showcase'
+export { default as ToolPage } from './ToolPage'
