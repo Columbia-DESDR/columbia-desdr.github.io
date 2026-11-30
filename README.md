@@ -171,35 +171,7 @@ columbia-desdr.github.io/
 - **Change styling:** edit `src/index.css`.
 
 ---
-
-## 6. (Optional) CHIRPS data pipeline (Python)
-
-`chirps_pipeline.py` downloads CHIRPS rainfall data from Google Earth Engine and formats it for Sliders. It is **not** part of the website build.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt    # earthengine-api, pandas, geopandas, fiona, requests
-
-python3 -c "import ee; ee.Authenticate()"   # one-time Google sign-in
-```
-
-You also need a Google Cloud project that is registered for Earth Engine. Set its ID in `initialize_earth_engine()` in the script. Full setup steps, macOS SSL certificate fixes and usage examples are in the docstring at the top of `chirps_pipeline.py`.
-
-Example:
-
-```bash
-python3 chirps_pipeline.py --use-gee-boundaries --country-name "Madagascar" \
-  --admin-level 2 --admin-names "Toliary-II,Manakara Atsimo"
-```
-
-Output CSVs are written to `./output/` by default. Don't commit them.
-
-> `geopandas`/`fiona` need GDAL. If `pip install` fails on them, try `conda install -c conda-forge geopandas` or (macOS) `brew install gdal` first.
-
----
-
-## 7. Deployment
+## 6. Deployment
 
 > ⚠️ **`npm run deploy` publishes to the live site, whatever branch you're on.** It builds the current folder and pushes `build/` to the `gh-pages` branch, which GitHub Pages serves at <https://columbia-desdr.github.io>.
 
