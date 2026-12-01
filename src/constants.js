@@ -2,6 +2,7 @@
 import daniel from './images/daniel.png'
 import wu from './images/wu.png'
 import lydia from './images/lydia.png'
+import max from './images/max.jpeg'
 
 import prodIkon from './images/prod-ikon.png'
 import prodReptile from './images/prod-reptile.png'
@@ -13,22 +14,116 @@ import logoICRISAT from './images/logo-icrisat.png'
 import logoIRI from './images/logo-iri.png'
 import logoServir from './images/logo-servir.png'
 import logoUSAID from './images/logo-usaid.png'
+import logoTwilio from './images/logo-twilio.svg'
 
-export const sponsors = [logoCCS, logoCSE, logoICRISAT, logoIRI, logoServir, logoUSAID]
+// `featured` gives the lead sponsor a full-width tile
+export const sponsors = [
+  {img: logoTwilio, name: 'Twilio.org Impact Fund', featured: true, link: 'https://www.twilio.org/'},
+  {img: logoUSAID, name: 'USAID'},
+  {img: logoServir, name: 'SERVIR'},
+  {img: logoICRISAT, name: 'ICRISAT'},
+  {img: logoIRI, name: 'IRI'},
+  {img: logoCSE, name: 'Centre de Suivi Écologique (CSE)'},
+  {img: logoCCS, name: 'Columbia Climate School'},
+]
 
+// Organizations actively working on DESDR
+export const partners = [
+  {name: 'Columbia Climate School', desc: 'Climate, Earth & Society', link: 'https://www.climate.columbia.edu/'},
+  {name: 'International Research Institute for Climate and Society (IRI)', desc: 'Financial instruments & climate services', link: 'https://iri.columbia.edu/'},
+  {name: 'DAPLab', link: 'https://dap.cs.columbia.edu/'},
+  {name: 'Columbia Computer Science', desc: 'Human-computer interaction & data systems', link: 'https://www.cs.columbia.edu/'},
+  {name: 'National Center for Disaster Preparedness (NCDP)', desc: 'Anticipatory action & preparedness', link: 'https://ncdp.columbia.edu/'},
+]
+
+// What DESDR is used for (shown in the workflow section)
+export const useCases = [
+  {name: 'Index insurance design', desc: 'Checking satellite indexes against the bad years communities remember, so payouts match real losses.'},
+  {name: 'Anticipatory action', desc: 'Setting triggers that release funds and support before a drought or flood hits.'},
+  {name: 'Disaster communication', desc: 'Two-way messaging before and during disasters: asking people what they need for evacuation, shelter and heat, instead of sending one-way alerts.'},
+]
+
+
+// Impact figures — source: IRI / Columbia Climate School "Financial Instrument Direct Impacts" (2025–2026)
+export const impact = [
+  {value: '37', label: 'Countries with financial instruments', note: '30 insurance · 12 anticipatory action'},
+  {value: '11.4M', label: 'People covered by insurance contracts', note: '2026 · Zambia, Ethiopia, One Acre'},
+  {value: '5.1M', label: 'People reached by anticipatory action', note: '2025'},
+  {value: '$16.4M', label: 'Funds released', note: '2025'},
+]
+
+// Placeholder — replace with the official project email when available
+export const contact = {email: 'do2126@columbia.edu'}
+
+const sliders = (repo, path = '') => `https://columbia-desdr.github.io/${repo}/${path}`
+
+// Main tools, in workflow order. `country` on a deployment feeds the impact counts.
 export const toolkit = [
-  {name: '01. Survey Your Way →', img: prodIkon, alt: 'product ikon', link: '/survey-your-way', subName: 'DATA COLLECTION', desc: 'First, we utilize mobile messaging platforms for accessible and respectful engagement and data collection from local communities', deployed: [{name: 'Noki →', link: 'https://fist-noki.iri.columbia.edu/login'}, {name: 'iKON →', link: 'https://fist-ikonadmin.iri.columbia.edu/login?next=%2Fadmin'}]},
-  {name: '02. Reptile →', img: prodReptile, alt: 'product reptile', link: '/reptile', subName: 'DATA VERIFICATION', desc: 'Then, we ensure data accuracy and security using this tool', deployed: [{name: 'Ethiopia →', link: 'https://fist-cleandat.iri.columbia.edu/com'}, {name: 'Zambia →', link: 'https://fist-cleandat.iri.columbia.edu/comzambia'}, {name: 'Congo →', link: 'http://ec2-18-117-152-17.us-east-2.compute.amazonaws.com/'}]},
-  {name: '03. Sliders →', img: prodSlider, alt: 'product slider', link: '/sliders', subName: 'DATA VISUALIZATION', desc: 'Now finally, though this web platform, policy makers can access and utilize data to make informed decisions', deployed: [{name: 'Senegal →', link: 'https://columbia-desdr.github.io/Sliders-senegal/config'}, {name: 'Ethiopia →', link: 'https://columbia-desdr.github.io/Sliders-ethiopia/config'}, {name: 'Zambia →', link: 'https://columbia-desdr.github.io/Sliders-zambia/'}, {name: 'Nigeria →', link: 'https://columbia-desdr.github.io/Sliders-nigeria/config'}, {name: 'Congo →', link: 'https://columbia-desdr.github.io/Sliders-drc/Two%20Column'},{name: 'Bangladesh →', link: 'https://columbia-desdr.github.io/Sliders-bangladesh/config'},{name: 'Mozambique →', link: 'https://columbia-desdr.github.io/Sliders-mozambique/config'},{name: 'Rwanda →', link: 'https://columbia-desdr.github.io/Sliders-rwanda/config'}]}
+  {
+    slug: 'survey-your-way', step: '01', verb: 'Collect & communicate', name: 'NOKi & TwoWay', img: prodIkon, alt: 'iKON game on a phone',
+    subName: 'Two-way community surveys & disaster communication',
+    desc: 'WhatsApp and SMS surveys, games and two-way disaster messaging that let communities report what they know and say what they need.',
+    long: 'NOKi is an open-source platform for building WhatsApp and SMS surveys, gamified or not. Farmers, pastoralists and residents rank the worst years they remember, and organizations follow up and send results back, building trust as well as data. iKON, its predecessor, uses the same core technology and was field-tested with coffee farmers in Colombia.',
+    more: [
+      {title: 'TwoWay: disaster communication', text: 'TwoWay builds on NOKi to go beyond one-way blanket alerts. Before a flood or heatwave, responders can ask people directly where they are, whether they plan to evacuate or shelter in place, and what they need. Shelter managers and leaders can then plan resources together with the community, in their own language and over a channel people already trust.'},
+      {title: 'Simulations & live trainings', text: 'Participants text a keyword such as "Coordinate" or "Heat" to the NOKi number and role-play a shelter or extreme-heat scenario. Live dashboards show the group’s answers round by round, so trainers can compare rounds and discuss them in the room. These sessions have been run with Tribal Nations, New York City partners, disaster managers and students, including at the Disaster Readiness Summit with the National Center for Disaster Preparedness at Teachers College.'},
+    ],
+    deployed: [
+      {name: 'NOKi admin', link: 'https://fist-noki.iri.columbia.edu/login'},
+      {name: 'iKON admin', link: 'https://fist-ikonadmin.iri.columbia.edu/login?next=%2Fadmin'},
+      {name: 'NOKi user manual', link: 'https://columbia-desdr.github.io/desdr-documentation/noki_users_manual/introduction/'},
+    ],
+  },
+  {
+    slug: 'reptile', step: '02', verb: 'Verify', name: 'Reptile', img: prodReptile, alt: 'Reptile data verification interface',
+    subName: 'Data verification',
+    desc: 'Lets analysts find, explain and fix suspicious values in survey data before it informs decisions.',
+    long: 'Reptile improves survey data quality. When users flag a suspicious value, it compares farmer reports with satellite data across the administrative hierarchy (for example province → village) and suggests the records most likely to explain the problem, so errors can be traced and corrected (SIGMOD 2022).',
+    deployed: [
+      {name: 'Ethiopia', country: 'Ethiopia', link: 'https://fist-cleandat.iri.columbia.edu/com'},
+      {name: 'Zambia', country: 'Zambia', link: 'https://fist-cleandat.iri.columbia.edu/comzambia'},
+      {name: 'DR Congo', country: 'DR Congo', link: 'http://ec2-18-117-152-17.us-east-2.compute.amazonaws.com/'},
+    ],
+  },
+  {
+    slug: 'sliders', step: '03', verb: 'Decide', name: 'Sliders', img: prodSlider, alt: 'Sliders decision dashboard',
+    subName: 'Decision dashboards',
+    desc: 'Interactive dashboards where governments, insurers and humanitarian partners compare satellite and community data.',
+    long: 'Sliders puts satellite rainfall (CHIRPS) and vegetation (EVI), crop calendars and community-reported bad years side by side. Stakeholders adjust index windows and thresholds and see straight away which years and regions would trigger a payout or an action. Each country gets its own deployment.',
+    deployed: [
+      {name: 'Senegal', country: 'Senegal', link: sliders('Sliders-senegal', 'config')},
+      {name: 'Ethiopia', country: 'Ethiopia', link: sliders('Sliders-ethiopia', 'config')},
+      {name: 'Zambia', country: 'Zambia', link: sliders('Sliders-zambia')},
+      {name: 'Nigeria', country: 'Nigeria', link: sliders('Sliders-nigeria', 'config')},
+      {name: 'DR Congo', country: 'DR Congo', link: sliders('Sliders-drc', 'Two%20Column')},
+      {name: 'Bangladesh', country: 'Bangladesh', link: sliders('Sliders-bangladesh', 'config')},
+      {name: 'Mozambique', country: 'Mozambique', link: sliders('Sliders-mozambique', 'config')},
+      {name: 'Rwanda', country: 'Rwanda', link: sliders('Sliders-rwanda', 'config')},
+      {name: 'Madagascar', country: 'Madagascar', link: sliders('Sliders-madagascar')},
+      {name: 'Madagascar Red Cross', country: 'Madagascar', link: sliders('Sliders-madagascar-red-cross')},
+      {name: 'Mauritania', country: 'Mauritania', link: sliders('Sliders-mauritania')},
+    ],
+  },
+  {
+    slug: 'data-pipelines', step: '+', verb: 'Power', name: 'Satellite data pipelines', supporting: true,
+    subName: 'Climate data',
+    desc: 'Automated pipelines that turn Earth observation data into inputs for Sliders and into monitoring bulletins.',
+    long: 'Open scripts pull CHIRPS rainfall from Google Earth Engine for any set of admin boundaries and format it for Sliders. A monthly workflow also builds seasonal monitoring bulletins (rainfall, soil moisture and vegetation anomalies) as slide decks, with nothing to install.',
+    deployed: [
+      {name: 'CHIRPS pipeline', link: 'https://github.com/Columbia-DESDR/columbia-desdr.github.io/blob/main/chirps_pipeline.py'},
+      {name: 'Seasonal monitoring bulletins', country: 'Yemen', link: 'https://github.com/Columbia-DESDR/seasonal_monitoring'},
+    ],
+  },
 ]
 
 export const principalInvestigators = [
-  {name: '01. Daniel Osgood →', img: daniel, college: 'IRI, Columbia University', link: 'https://iri.columbia.edu/contact/staff-directory/daniel-osgood/'},
-  {name: '02. Eugene Wu →', img: wu, college: 'CS, Columbia University', link: 'https://www.cs.columbia.edu/~ewu/'},
-  {name: '03. Lydia Chilton →', img: lydia, college: 'CS, Columbia University', link: 'https://www.cs.columbia.edu/~chilton/chilton.html'}
+  {name: 'Daniel Osgood', img: daniel, college: 'IRI, Columbia Climate School', link: 'https://people.climate.columbia.edu/users/profile/daniel-osgood'},
+  {name: 'Eugene Wu', img: wu, college: 'Computer Science, Columbia University', link: 'https://www.cs.columbia.edu/~ewu/'},
+  {name: 'Lydia Chilton', img: lydia, college: 'Computer Science, Columbia University', link: 'https://www.cs.columbia.edu/~chilton/chilton.html'},
+  {name: 'Max Mauerman', img: max, college: 'IRI, Columbia Climate School', link: 'https://people.climate.columbia.edu/users/profile/max-mauerman'},
 ]
 
-export const members = ["Dieter Joubert", "Ritika Ganesh Deshpande", "Tanisha Bisht", "Miranda Zhou", "Aaron Zhu", "Amina Isayeva", "Kshitij D Gupta", "Ajit Sharma Kasturi", "Phoebe Adams","Emnet Tsegaye","Azam Khan","Jasper Sands","Lilita Yenew","Jongho Bae","Kenny Frias","Justine Pui Ying Mach"]
+export const members = ["Dieter Joubert", "Ritika Ganesh Deshpande", "Tanisha Bisht", "Miranda Zhou", "Aaron Zhu", "Amina Isayeva", "Kshitij D Gupta", "Ajit Sharma Kasturi", "Phoebe Adams","Emnet Tsegaye","Azam Khan","Jasper Sands","Lilita Yenew","Jongho Bae","Kenny Frias","Justine Pui Ying Mach","Erica Zou","Giana Castro","Aida T. Jemberu","Eldad Workeneh Tolla"]
 
 //export const publications = [ 
 //  {name: 'Playing to Adapt: Crowdsourcing Historical Climate Data with Gamification to Improve Farmer Risk Management Instruments', authors: 'Juan Nicolas Aguilera, Max Mauerman, Daniel Osgood', link: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3639580'},
