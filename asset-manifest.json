@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.1283f3ef.css",
-    "main.js": "/static/js/main.541efbe9.js",
+    "main.css": "/static/css/main.189ba429.css",
+    "main.js": "/static/js/main.2638e0f4.js",
     "static/media/prod-slider.png": "/static/media/prod-slider.22059641c2c753500472.png",
     "static/media/main.png": "/static/media/main.40591b025dbab93e484b.png",
     "static/media/prod-reptile.png": "/static/media/prod-reptile.e344ed8c83876d184000.png",
@@ -18,11 +18,11 @@
     "static/media/logo-iri.png": "/static/media/logo-iri.f6ef9eb8ef506c5a563d.png",
     "static/media/logo-twilio.svg": "/static/media/logo-twilio.3f9ef3d7d3c2bd54a3e1b0705d980545.svg",
     "index.html": "/index.html",
-    "main.1283f3ef.css.map": "/static/css/main.1283f3ef.css.map",
-    "main.541efbe9.js.map": "/static/js/main.541efbe9.js.map"
+    "main.189ba429.css.map": "/static/css/main.189ba429.css.map",
+    "main.2638e0f4.js.map": "/static/js/main.2638e0f4.js.map"
   },
   "entrypoints": [
-    "static/css/main.1283f3ef.css",
-    "static/js/main.541efbe9.js"
+    "static/css/main.189ba429.css",
+    "static/js/main.2638e0f4.js"
   ]
 }
