@@ -1,3 +1,4 @@
-export { default as PrimaryBtn } from './PrimaryBtn'
-export { default as SecondaryLightBtn } from './SecondaryLightBtn'
-export { default as SecondaryDarkBtn } from './SecondaryDarkBtn'
+export { default as NavBar } from './NavBar'
+export { default as Footer } from './Footer'
+export { default as useReveal } from './useReveal'
+export { default as DeploymentMap } from './DeploymentMap'
