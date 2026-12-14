@@ -6,9 +6,27 @@ import { useReveal } from '../components'
 export const Chips = ({items}) => (
   <ul className='chips'>
     {items.map((d) => (
-      <li key={d.name}><a className='chip' href={d.link} target='_blank' rel='noreferrer'>{d.name} ↗</a></li>
+      <li key={d.name}>
+        {d.link
+          ? <a className='chip' href={d.link} target='_blank' rel='noreferrer'>{d.name} ↗</a>
+          : <span className='chip chip--static'>{d.name}</span>}
+      </li>
     ))}
   </ul>
+)
+
+// "Deployed in" (where the tool runs, linked or not) and "Links" (admin, docs, code), shown the same way for every tool
+export const ToolLinks = ({tool}) => (
+  <>
+    {tool.deployed?.length > 0 && <>
+      <p className='showcase__label'>Deployed in</p>
+      <Chips items={tool.deployed} />
+    </>}
+    {tool.links?.length > 0 && <>
+      <p className='showcase__label'>Links</p>
+      <Chips items={tool.links} />
+    </>}
+  </>
 )
 
 const Showcase = () => {
@@ -34,8 +52,7 @@ const Showcase = () => {
                 <span className='flow__num'>{t.supporting ? 'Supporting' : `${t.step} · ${t.verb}`} · {t.subName}</span>
                 <h2 className='showcase__title'>{t.name}</h2>
                 <p>{t.desc}</p>
-                <p className='showcase__label'>Deployments &amp; links</p>
-                <Chips items={t.deployed} />
+                <ToolLinks tool={t} />
                 <button className='link-arrow' onClick={() => { navigate(`/showcase/${t.slug}`); window.scrollTo(0, 0) }}>
                   More about {t.name} →
                 </button>

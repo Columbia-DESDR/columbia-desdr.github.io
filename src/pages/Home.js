@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import mainImg from '../images/main.png'
-import { useReveal } from '../components'
+import { useReveal, DeploymentMap } from '../components'
 import { useScrollTo } from '../components/NavBar'
 import {
   sponsors, partners, impact, contact, toolkit, useCases,
@@ -10,7 +10,7 @@ import {
 
 const SectionHead = ({eyebrow, title, lede, light}) => (
   <div className={`section-head reveal ${light ? 'section-head--light' : ''}`}>
-    <p className='eyebrow'>{eyebrow}</p>
+    {eyebrow && <p className='eyebrow'>{eyebrow}</p>}
     <h2 className='section-title'>{title}</h2>
     {lede && <p className='section-lede'>{lede}</p>}
   </div>
@@ -48,11 +48,14 @@ function Home() {
             <p className='eyebrow'>Columbia University · Open-source toolkit</p>
             <h1 className='hero__title'>Community knowledge for better disaster risk decisions.</h1>
             <p className='hero__desc'>
-              Satellite data alone can miss what vulnerable communities actually experience.
-              DESDR (the Decision Engine for Socioeconomic Disaster Risk) is an open-source toolkit
-              for two-way communication with communities. It collects first-hand reports from farmers and residents,
-              checks them, and puts them beside satellite data, so that insurance, anticipatory action and disaster
-              response reflect reality on the ground.
+              DESDR (pronounced “decider”), the Decision Engine for Socioeconomic Disaster Risk, is open-source
+              infrastructure for data-driven decision support. It works in three steps. First, it collects data from
+              local communities through WhatsApp and SMS. Then it checks that data for accuracy. Finally, it lets
+              policymakers see community reports next to satellite and other climate data, so insurance, anticipatory
+              action and disaster response send resources where they are needed.
+            </p>
+            <p className='hero__desc'>
+              The tools are designed as an integrated system, and each can also be deployed independently.
             </p>
             <div className='hero__actions'>
               <button className='btn btn--solid' onClick={() => scrollTo('impact')}>See our impact</button>
@@ -66,12 +69,11 @@ function Home() {
       </section>
 
       {/* Impact */}
-      <section className='band band--dark' id='impact'>
+      <section className='band band--dark band--tight' id='impact'>
         <div className='container'>
           <SectionHead
             light
-            eyebrow="What we've done"
-            title='Impact in the field, right now'
+            title='Our impact'
             lede='The insurance and anticipatory-action programs DESDR helps design and run reach millions of people across dozens of countries.'
           />
           <ul className='stats'>
@@ -83,6 +85,8 @@ function Home() {
               </li>
             ))}
           </ul>
+          <h3 className='subhead subhead--light reveal'>Where DESDR is deployed</h3>
+          <DeploymentMap />
           <p className='source-note reveal'>Sources: IRI / Columbia Climate School, Financial Instrument Direct Impacts, 2025–2026. DESDR deployment count from live DESDR deployments.</p>
 
         </div>
@@ -94,7 +98,7 @@ function Home() {
           <SectionHead
             eyebrow='How it works'
             title='From community knowledge to action'
-            lede='Open-source tools that take community data from collection to a decision, backed by satellite data.'
+            lede='Three open-source tools for data collection, verification and visualization that carry community data from the field to a decision.'
           />
           <ol className='flow'>
             {mainTools.map((t, k) => (
@@ -118,6 +122,11 @@ function Home() {
                     <li key={u.name}>
                       <h3 className='uses__name'>{u.name}</h3>
                       <p className='uses__desc'>{u.desc}</p>
+                      {u.tool && (
+                        <button className='uses__tool' onClick={() => openTool(u.tool)}>
+                          With {toolkit.find((t) => t.slug === u.tool).name} →
+                        </button>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -222,14 +231,19 @@ function Home() {
             <div className='reveal'>
               <h3 className='subhead'>Supported by</h3>
               <ul className='logos'>
-                {sponsors.map((s) => (
+                {sponsors.map((s) => {
+                  const mark = s.img
+                    ? <img src={s.img} alt={s.name} title={s.name} />
+                    : <span className='logos__text'>{s.name}</span>
+                  return (
                   <li key={s.name} className={s.featured ? 'logos__featured' : ''}>
                     {s.link
-                      ? <a href={s.link} target='_blank' rel='noreferrer'><img src={s.img} alt={s.name} title={s.name} /></a>
-                      : <img src={s.img} alt={s.name} title={s.name} />}
+                      ? <a href={s.link} target='_blank' rel='noreferrer'>{mark}</a>
+                      : mark}
                     {s.featured && <span className='logos__caption'>Lead sponsor · {s.name}</span>}
                   </li>
-                ))}
+                  )
+                })}
               </ul>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { toolkit } from '../constants'
-import { Chips } from './Showcase'
+import { ToolLinks } from './Showcase'
 
 const ToolPage = ({slug: fixedSlug}) => {
   const params = useParams()
@@ -35,8 +35,7 @@ const ToolPage = ({slug: fixedSlug}) => {
                 <p>{m.text}</p>
               </div>
             ))}
-            <p className='showcase__label'>Deployments &amp; links</p>
-            <Chips items={tool.deployed} />
+            <ToolLinks tool={tool} />
             <button className='link-arrow' onClick={() => go(`/showcase/${next.slug}`)}>Next: {next.name} →</button>
           </div>
         </div>

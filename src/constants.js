@@ -19,6 +19,10 @@ import logoTwilio from './images/logo-twilio.svg'
 // `featured` gives the lead sponsor a full-width tile
 export const sponsors = [
   {img: logoTwilio, name: 'Twilio.org Impact Fund', featured: true, link: 'https://www.twilio.org/'},
+  // No logo files yet for these three, so they render as text tiles. Add an `img` to switch to a logo.
+  {name: 'UNICEF', link: 'https://www.unicef.org/'},
+  {name: 'American Red Cross', link: 'https://www.redcross.org/'},
+  {name: 'World Food Programme', link: 'https://www.wfp.org/'},
   {img: logoUSAID, name: 'USAID'},
   {img: logoServir, name: 'SERVIR'},
   {img: logoICRISAT, name: 'ICRISAT'},
@@ -31,16 +35,17 @@ export const sponsors = [
 export const partners = [
   {name: 'Columbia Climate School', desc: 'Climate, Earth & Society', link: 'https://www.climate.columbia.edu/'},
   {name: 'International Research Institute for Climate and Society (IRI)', desc: 'Financial instruments & climate services', link: 'https://iri.columbia.edu/'},
-  {name: 'DAPLab', link: 'https://dap.cs.columbia.edu/'},
+  {name: 'DAPLab', desc: 'Columbia’s Data, Agents, and Processes Lab', link: 'https://dap.cs.columbia.edu/'},
   {name: 'Columbia Computer Science', desc: 'Human-computer interaction & data systems', link: 'https://www.cs.columbia.edu/'},
   {name: 'National Center for Disaster Preparedness (NCDP)', desc: 'Anticipatory action & preparedness', link: 'https://ncdp.columbia.edu/'},
 ]
 
 // What DESDR is used for (shown in the workflow section)
+// `tool` is the slug of the toolkit entry that does this work, linked from the card
 export const useCases = [
-  {name: 'Index insurance design', desc: 'Checking satellite indexes against the bad years communities remember, so payouts match real losses.'},
-  {name: 'Anticipatory action', desc: 'Setting triggers that release funds and support before a drought or flood hits.'},
-  {name: 'Disaster communication', desc: 'Two-way messaging before and during disasters: asking people what they need for evacuation, shelter and heat, instead of sending one-way alerts.'},
+  {name: 'Index insurance design', tool: 'sliders', desc: 'Checking satellite indexes against the bad years communities remember, so payouts match real losses.'},
+  {name: 'Anticipatory action', tool: 'sliders', desc: 'Setting triggers that release funds and support before a drought or flood hits.'},
+  {name: 'Disaster communication', tool: 'survey-your-way', desc: 'Two-way messaging before and during disasters: asking people what they need for evacuation, shelter and heat, instead of sending one-way alerts.'},
 ]
 
 
@@ -55,6 +60,14 @@ export const impact = [
 // Placeholder — replace with the official project email when available
 export const contact = {email: 'do2126@columbia.edu'}
 
+// ISO 3166 numeric code for every `country` used in toolkit deployments, so the map can highlight it.
+// Add a line here when a deployment names a new country.
+export const countryIds = {
+  'Bangladesh': '050', 'Colombia': '170', 'DR Congo': '180', 'Ethiopia': '231', 'Madagascar': '450',
+  'Mauritania': '478', 'Mozambique': '508', 'Nigeria': '566', 'Rwanda': '646', 'Senegal': '686',
+  'United States': '840', 'Yemen': '887', 'Zambia': '894',
+}
+
 const sliders = (repo, path = '') => `https://columbia-desdr.github.io/${repo}/${path}`
 
 // Main tools, in workflow order. `country` on a deployment feeds the impact counts.
@@ -62,15 +75,24 @@ export const toolkit = [
   {
     slug: 'survey-your-way', step: '01', verb: 'Collect & communicate', name: 'NOKi & TwoWay', img: prodIkon, alt: 'iKON game on a phone',
     subName: 'Two-way community surveys & disaster communication',
-    desc: 'WhatsApp and SMS surveys, games and two-way disaster messaging that let communities report what they know and say what they need.',
-    long: 'NOKi is an open-source platform for building WhatsApp and SMS surveys, gamified or not. Farmers, pastoralists and residents rank the worst years they remember, and organizations follow up and send results back, building trust as well as data. iKON, its predecessor, uses the same core technology and was field-tested with coffee farmers in Colombia.',
+    desc: 'Non-traditional data collection through WhatsApp and SMS. Surveys, games and two-way disaster messaging let communities report what they know and say what they need.',
+    long: 'NOKi is an open-source platform for building WhatsApp and SMS surveys, gamified or not, for any community. For example, farmers and pastoralists rank the worst years they remember, and organizations follow up and send results back, building trust as well as data. iKON, its predecessor, uses the same core technology and was field-tested with coffee farmers in Colombia.',
     more: [
-      {title: 'TwoWay: disaster communication', text: 'TwoWay builds on NOKi to go beyond one-way blanket alerts. Before a flood or heatwave, responders can ask people directly where they are, whether they plan to evacuate or shelter in place, and what they need. Shelter managers and leaders can then plan resources together with the community, in their own language and over a channel people already trust.'},
+      {title: 'NOKi vs. TwoWay', text: 'NOKi is the underlying platform: the software that runs the surveys and conversations. TwoWay is how we use NOKi for disaster communication, with the same platform set up for messaging before and during a disaster instead of for collecting historical data.'},
+      {title: 'TwoWay: disaster communication', text: 'TwoWay goes beyond one-way blanket alerts. Before a flood or heatwave, responders can ask people directly where they are, whether they plan to evacuate or shelter in place, and what they need. Shelter managers and leaders can then plan resources together with the community, in their own language and over a channel people already trust.'},
+      {title: 'NOKi live dashboard', text: 'A live dashboard reads answers straight from NOKi (and from KoboToolbox forms) and updates itself during a session, so nobody has to run anything during a session. Each trainer group gets its own link and passcode, and rounds are saved so the room can compare Round 1 with Round 2.'},
       {title: 'Simulations & live trainings', text: 'Participants text a keyword such as "Coordinate" or "Heat" to the NOKi number and role-play a shelter or extreme-heat scenario. Live dashboards show the group’s answers round by round, so trainers can compare rounds and discuss them in the room. These sessions have been run with Tribal Nations, New York City partners, disaster managers and students, including at the Disaster Readiness Summit with the National Center for Disaster Preparedness at Teachers College.'},
     ],
     deployed: [
+      {name: 'Colombia: coffee farmers (iKON)', country: 'Colombia'},
+      {name: 'New York City: partner trainings (TwoWay)', country: 'United States'},
+      {name: 'Tribal Nations: trainings (TwoWay)', country: 'United States'},
+      {name: 'Disaster Readiness Summit, NCDP (TwoWay)', country: 'United States'},
+    ],
+    links: [
       {name: 'NOKi admin', link: 'https://fist-noki.iri.columbia.edu/login'},
       {name: 'iKON admin', link: 'https://fist-ikonadmin.iri.columbia.edu/login?next=%2Fadmin'},
+      // TODO: add the public NOKi live dashboard link once there is one, e.g. {name: 'NOKi live dashboard', link: 'https://….streamlit.app'},
       {name: 'NOKi user manual', link: 'https://columbia-desdr.github.io/desdr-documentation/noki_users_manual/introduction/'},
     ],
   },
@@ -88,8 +110,13 @@ export const toolkit = [
   {
     slug: 'sliders', step: '03', verb: 'Decide', name: 'Sliders', img: prodSlider, alt: 'Sliders decision dashboard',
     subName: 'Decision dashboards',
-    desc: 'Interactive dashboards where governments, insurers and humanitarian partners compare satellite and community data.',
+    desc: 'Interactive dashboards where governments, insurers and humanitarian partners compare satellite and community data to design and test policies such as index insurance and anticipatory-action triggers.',
     long: 'Sliders puts satellite rainfall (CHIRPS) and vegetation (EVI), crop calendars and community-reported bad years side by side. Stakeholders adjust index windows and thresholds and see straight away which years and regions would trigger a payout or an action. Each country gets its own deployment.',
+    more: [
+      {title: 'Anticipatory action', text: 'Sliders is the DESDR tool for anticipatory action. Humanitarian partners set satellite thresholds, check them against the bad years communities remember, and see which years and regions would have released funds and support before a drought or flood hit.'},
+      {title: 'Flood events from news media', text: 'As part of our work combining DESDR’s community data with quantitative climate analysis for AI-driven decision support, AI extracts historical flood events from news coverage and compares them with satellite data to support satellite-based flood insurance.'},
+      {title: 'AI predictions for policy decisions', text: 'AI analyzes DESDR data and produces interpretations tailored to each user’s questions, helping decision makers anticipate the impact of a policy before it is adopted.'},
+    ],
     deployed: [
       {name: 'Senegal', country: 'Senegal', link: sliders('Sliders-senegal', 'config')},
       {name: 'Ethiopia', country: 'Ethiopia', link: sliders('Sliders-ethiopia', 'config')},
@@ -110,8 +137,11 @@ export const toolkit = [
     desc: 'Automated pipelines that turn Earth observation data into inputs for Sliders and into monitoring bulletins.',
     long: 'Open scripts pull CHIRPS rainfall from Google Earth Engine for any set of admin boundaries and format it for Sliders. A monthly workflow also builds seasonal monitoring bulletins (rainfall, soil moisture and vegetation anomalies) as slide decks, with nothing to install.',
     deployed: [
+      {name: 'Yemen: seasonal monitoring bulletins', country: 'Yemen'},
+    ],
+    links: [
       {name: 'CHIRPS pipeline', link: 'https://github.com/Columbia-DESDR/columbia-desdr.github.io/blob/main/chirps_pipeline.py'},
-      {name: 'Seasonal monitoring bulletins', country: 'Yemen', link: 'https://github.com/Columbia-DESDR/seasonal_monitoring'},
+      {name: 'Seasonal monitoring bulletins', link: 'https://github.com/Columbia-DESDR/seasonal_monitoring'},
     ],
   },
 ]
